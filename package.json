@@ -1,0 +1,23 @@
+{
+  "name": "fstudio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Estudio de placas, historias y reels para redes: se arma todo en el navegador.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/exo-2": "^5.3.0",
+    "@fontsource/libre-franklin": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1",
+    "mp4-muxer": "^5.2.2",
+    "opentype.js": "^1.3.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.0"
+  }
+}

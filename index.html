@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FStudio · Placas, historias y reels para redes</title>
+  <meta name="description" content="Armá placas, historias y reels para redes con tu marca, en un minuto. Todo queda en tu navegador: no se sube nada." />
+  <meta name="theme-color" content="#111114" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./"><span class="brand-mark">F</span>Studio</a>
+      <p class="tagline">Placas, historias y reels con tu marca. Todo se arma en tu navegador: no se sube nada.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="estudio" data-estudio>
+      <ol class="stepper" aria-label="Pasos">
+        <li><button type="button" data-goto="1"><span class="n" aria-hidden="true">1</span><span class="t"><strong>Texto</strong><small data-sum="1">Título y copete</small></span></button></li>
+        <li><button type="button" data-goto="2"><span class="n" aria-hidden="true">2</span><span class="t"><strong>Fondo</strong><small data-sum="2">Foto o video</small></span></button></li>
+        <li><button type="button" data-goto="3"><span class="n" aria-hidden="true">3</span><span class="t"><strong>Formato</strong><small data-sum="3">Post, historia…</small></span></button></li>
+        <li><button type="button" data-goto="4"><span class="n" aria-hidden="true">4</span><span class="t"><strong>Diseño</strong><small data-sum="4">10 diseños</small></span></button></li>
+        <li><button type="button" data-goto="5"><span class="n" aria-hidden="true">5</span><span class="t"><strong>Tu marca</strong><small data-sum="5">Logo y colores</small></span></button></li>
+        <li><button type="button" data-goto="6"><span class="n" aria-hidden="true">6</span><span class="t"><strong>Publicar</strong><small data-sum="6">Descargar y copiar</small></span></button></li>
+      </ol>
+
+      <div class="estudio-steps">
+        <section class="panel es-step" data-step="1">
+          <h2 class="step-h"><span>Paso 1 de 6</span>Texto</h2>
+          <p class="hint first-time" data-first-time hidden>¿Primera vez? En el paso 5 cargás tu logo y tu color: quedan guardados en este navegador para las próximas.</p>
+          <div class="field">
+            <label for="e-title">Título de la placa</label>
+            <textarea id="e-title" rows="3" maxlength="200" data-title placeholder="Escribí el título"></textarea>
+            <p class="hint">Se acomoda solo: corto sale enorme, largo igual entra.</p>
+          </div>
+          <div class="field">
+            <label for="e-copete">Copete <span class="hint">opcional</span></label>
+            <input id="e-copete" type="text" maxlength="40" data-copete autocomplete="off" placeholder="Ej.: ÚLTIMO MOMENTO" list="e-copetes" />
+            <datalist id="e-copetes">
+              <option value="ÚLTIMO MOMENTO"></option><option value="URGENTE"></option><option value="EN VIVO"></option><option value="EXCLUSIVO"></option><option value="ATENCIÓN"></option>
+              <option value="OPINIÓN"></option><option value="ENTREVISTA"></option><option value="DATO"></option><option value="CONFIRMADO"></option>
+            </datalist>
+            <p class="hint">La etiqueta que va arriba del título.</p>
+          </div>
+          <div class="field">
+            <label for="e-ksize">Tamaño del copete <span class="hint" data-ksize-label>El del diseño</span></label>
+            <input id="e-ksize" type="range" min="70" max="160" step="5" value="100" data-ksize />
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label class="check"><input type="checkbox" data-show-dek /> <strong>Sumar una bajada</strong></label>
+            <textarea rows="2" maxlength="300" data-dek placeholder="Una o dos oraciones que amplían el título" hidden></textarea>
+            <p class="hint" data-dek-hint hidden>Va debajo del título, en letra más chica (hasta 3 renglones).</p>
+          </div>
+          <div class="step-nav" data-step-nav></div>
+        </section>
+
+        <section class="panel es-step" data-step="2" hidden>
+          <h2 class="step-h"><span>Paso 2 de 6</span>Fondo</h2>
+          <p class="hint step-hint">Una foto o un video para armar un reel. También podés arrastrarlos a la vista previa o pegar una imagen (Ctrl/Cmd + V).</p>
+          <div class="seg" role="radiogroup" aria-label="Fondo">
+            <button type="button" class="chip-btn" role="radio" aria-checked="true" data-bg="foto">Foto</button>
+            <button type="button" class="chip-btn" role="radio" aria-checked="false" data-bg="video">Video (reel)</button>
+          </div>
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" data-file-foto hidden />
+          <input type="file" accept="video/mp4,video/quicktime,video/webm" data-file-video hidden />
+          <p class="hint" data-bg-hint></p>
+          <button type="button" class="btn" data-pick>Elegir foto</button>
+          <div class="estudio-video" data-video-opts hidden>
+            <div class="estudio-times">
+              <label>Desde (segundos)<input type="number" min="0" step="0.5" value="0" data-start /></label>
+              <label>Duración (segundos)<input type="number" min="1" max="180" step="1" value="30" data-dur /></label>
+            </div>
+            <label class="check"><input type="checkbox" checked data-audio /> Con el sonido del video</label>
+          </div>
+          <div class="step-nav" data-step-nav></div>
+        </section>
+
+        <section class="panel es-step" data-step="3" hidden>
+          <h2 class="step-h"><span>Paso 3 de 6</span>Formato</h2>
+          <p class="hint step-hint">Dónde la vas a publicar.</p>
+          <div class="seg formats" role="radiogroup" aria-label="Formato" data-formats></div>
+          <p class="hint" data-format-hint></p>
+          <div class="step-nav" data-step-nav></div>
+        </section>
+
+        <section class="panel es-step" data-step="4" hidden>
+          <h2 class="step-h"><span>Paso 4 de 6</span>Diseño</h2>
+          <p class="hint step-hint">Todos los diseños con tu foto: tocá uno para usarlo.</p>
+          <div class="design-strip" data-strip role="radiogroup" aria-label="Diseño"></div>
+          <details class="more">
+            <summary>Tamaño del título y colores</summary>
+            <div class="field">
+              <label for="e-size">Tamaño del título <span class="hint" data-size-label>Automático</span></label>
+              <input id="e-size" type="range" min="60" max="140" step="5" value="100" data-size />
+              <p class="hint">Automático: el más grande que entra. Doble clic en la barra para volver.</p>
+            </div>
+            <div class="colors">
+              <label class="color-pick" data-color="cs"><input type="color" value="#ffffff" /> <span>Fondo<small>bloques, tarjetas, papel</small></span><button type="button" title="Volver al del diseño" data-color-reset>×</button></label>
+              <label class="color-pick" data-color="ci"><input type="color" value="#111114" /> <span>Letras<small>título y bajada</small></span><button type="button" title="Volver al automático" data-color-reset>×</button></label>
+            </div>
+          </details>
+          <div class="step-nav" data-step-nav></div>
+        </section>
+
+        <section class="panel es-step" data-step="5" hidden>
+          <h2 class="step-h"><span>Paso 5 de 6</span>Tu marca</h2>
+          <p class="hint step-hint">Queda guardada en este navegador para la próxima placa. No se sube a ningún lado.</p>
+          <div class="field">
+            <span class="label">Logo</span>
+            <div class="logo-row">
+              <div class="logo-box" data-logo-box="logo"><img alt="" data-logo-img hidden /><span data-logo-empty>Sin logo</span></div>
+              <div class="logo-btns">
+                <button type="button" class="btn" data-logo-pick="logo">Elegir logo</button>
+                <button type="button" class="linklike" data-logo-del="logo" hidden>Quitar</button>
+              </div>
+            </div>
+            <p class="hint">PNG o SVG con fondo transparente. Sin logo va el nombre.</p>
+          </div>
+          <details class="more" data-dark-wrap>
+            <summary>Logo para fondos oscuros <span class="hint">opcional</span></summary>
+            <div class="logo-row">
+              <div class="logo-box dark" data-logo-box="logoDark"><img alt="" data-logo-img hidden /><span data-logo-empty>Sin logo</span></div>
+              <div class="logo-btns">
+                <button type="button" class="btn" data-logo-pick="logoDark">Elegir logo</button>
+                <button type="button" class="linklike" data-logo-del="logoDark" hidden>Quitar</button>
+              </div>
+            </div>
+            <p class="hint">Si tu logo es oscuro, una versión clara para poner sobre fotos y fondos negros. Si no hay, el logo va sobre una placa blanca.</p>
+          </details>
+          <input type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" data-file-logo hidden />
+          <div class="field">
+            <label for="m-name">Nombre</label>
+            <input id="m-name" type="text" maxlength="40" data-m="name" autocomplete="organization" placeholder="Ej.: Diario del Valle" />
+          </div>
+          <div class="field">
+            <span class="label">Color principal</span>
+            <label class="color-pick" data-accent><input type="color" value="#d62839" /> <span>Principal<small>etiqueta, franjas, marcos</small></span><button type="button" title="Volver al color del logo" data-accent-reset>×</button></label>
+          </div>
+          <div class="field">
+            <span class="label">Estilo de letra</span>
+            <div class="seg" role="radiogroup" aria-label="Estilo de letra" data-estilos></div>
+            <p class="hint" data-estilo-hint></p>
+          </div>
+          <div class="field">
+            <label for="m-url">Dirección web <span class="hint">opcional</span></label>
+            <input id="m-url" type="text" maxlength="80" data-m="url" inputmode="url" autocomplete="url" placeholder="midiario.com" />
+            <label class="check" style="margin-top:8px"><input type="checkbox" data-show-url /> Ponerla en la placa</label>
+          </div>
+          <div class="field two">
+            <label>Instagram <input type="text" maxlength="40" data-m="instagram" placeholder="usuario" autocomplete="off" /></label>
+            <label>X (Twitter) <input type="text" maxlength="40" data-m="x" placeholder="usuario" autocomplete="off" /></label>
+          </div>
+          <div class="step-nav" data-step-nav></div>
+        </section>
+
+        <section class="panel es-step" data-step="6" hidden>
+          <h2 class="step-h"><span>Paso 6 de 6</span>Publicar</h2>
+          <ol class="publish-list">
+            <li><strong>Descargá</strong> la imagen (o armá el reel) con el botón de abajo de la vista previa.</li>
+            <li><strong>Elegí la red</strong>, revisá el texto y copialo.</li>
+            <li><strong>Publicá</strong> en la red pegando el texto.</li>
+          </ol>
+          <div class="field">
+            <label for="e-link">Link de la nota <span class="hint">opcional</span></label>
+            <input id="e-link" type="url" maxlength="500" data-link placeholder="https://…" autocomplete="off" />
+          </div>
+          <div class="copy-panel">
+            <div class="net-tabs" role="tablist" data-nets></div>
+            <div class="variants seg" data-variants></div>
+            <textarea rows="10" data-copy-text aria-label="Texto para publicar"></textarea>
+            <div class="copy-foot">
+              <span class="copy-count" data-count></span>
+              <span class="hint" data-cut></span>
+              <button type="button" class="btn primary" data-copy-btn>Copiar texto</button>
+            </div>
+            <p class="hint copy-tip" data-tip></p>
+          </div>
+          <div class="step-nav" data-step-nav></div>
+        </section>
+      </div>
+
+      <div class="estudio-main">
+        <section class="panel estudio-stage">
+          <div class="stage" data-stage>
+            <canvas data-canvas width="1080" height="1350" tabindex="0" aria-label="Vista previa de la placa. Arrastrá o usá las flechas para acomodar la foto."></canvas>
+            <p class="stage-msg" data-msg hidden></p>
+            <div class="drop-hint" aria-hidden="true">Soltá la foto o el video acá</div>
+          </div>
+          <div class="stage-tools">
+            <label class="zoom">Zoom <input type="range" min="1" max="4" step="0.01" value="1" data-zoom /></label>
+            <button type="button" class="btn small" data-reset title="Volver al encuadre automático">Centrar</button>
+            <button type="button" class="btn small" data-play hidden>Pausar video</button>
+            <label class="check guides"><input type="checkbox" data-guides checked /> Guías de redes</label>
+          </div>
+          <p class="hint" data-guides-hint></p>
+          <div class="stage-actions">
+            <button type="button" class="btn primary" data-dl-img>Descargar imagen</button>
+            <button type="button" class="btn primary" data-reel hidden>Armar reel (MP4)</button>
+          </div>
+          <div class="reel-progress" data-progress hidden><div class="bar"><span data-progress-bar></span></div><p class="hint" data-progress-text></p></div>
+          <p class="hint" data-status role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <p>FStudio · Las fotos, los videos y tu marca no salen de tu computadora o celular.</p>
+  </footer>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
